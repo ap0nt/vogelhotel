@@ -6,12 +6,15 @@
 // TowerPro SG90 micro servo wiring:
 //   brown  -> GND
 //   red    -> 5V   (5 V output is switched on in setup())
-//   orange -> G5   (signal)
+//   orange -> G9   (signal; G2 on the NanoC6, set via -DSERVO_GPIO in platformio.ini)
 //
 // Button A (front) switches between MIN_ANGLE and MAX_ANGLE. Button B does nothing.
-constexpr uint8_t SERVO_PIN = 5;
-constexpr int MIN_ANGLE = 90;
-constexpr int MAX_ANGLE = 180;
+#ifndef SERVO_GPIO
+#define SERVO_GPIO 9
+#endif
+constexpr uint8_t SERVO_PIN = SERVO_GPIO;
+constexpr int MIN_ANGLE = 0;
+constexpr int MAX_ANGLE = 90;
 constexpr int MIN_PULSE_US = 600;    // SG90 range; narrow this if it buzzes or the stick
 constexpr int MAX_PULSE_US = 2300;   // resets near 0/180 (servo stalls at its end stop)
 constexpr bool HOLD_POSITION = false;     // true: keep driving the servo so it holds against a load
