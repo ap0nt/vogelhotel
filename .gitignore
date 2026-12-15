@@ -1,0 +1,16 @@
+# PlatformIO
+.pio/
+
+# VS Code (PlatformIO IDE)
+.vscode/
+
+# JetBrains IDEs (CLion)
+.idea/
+cmake-build-*/
+
+# macOS
+.DS_Store
+
+# Local secrets (e.g. WiFi credentials)
+secrets.h
+.env
